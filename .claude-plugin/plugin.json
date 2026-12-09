@@ -1,5 +1,6 @@
 {
   "name": "kigo-cloud",
+  "displayName": "Kigo.Cloud",
   "version": "1.0.0",
   "description": "Work with your Kigo.Cloud account (invoicing, retail, stock, vehicle service and online booking, Croatia): the Kigo.Cloud connector and a skill on how its tools fit together.",
   "author": {
@@ -8,5 +9,21 @@
   },
   "homepage": "https://www.kigocloud.com",
   "license": "MIT",
-  "privacyPolicyUrl": "https://www.kigocloud.com/zastita-osobnih-podataka/"
+  "privacyPolicyUrl": "https://www.kigocloud.com/zastita-osobnih-podataka/",
+  "termsOfServiceUrl": "https://www.kigocloud.com/uvjeti-koristenja/",
+  "supportUrl": "https://www.kigocloud.com/kontaktirajte-nas/",
+  "documentationUrl": "https://app.kigo.cloud/apiclouddoc/",
+  "repository": "https://github.com/symmetria-doo/kigocloud-claude-plugin",
+  "keywords": [
+    "invoicing",
+    "fiscalization",
+    "e-invoice",
+    "retail",
+    "stock",
+    "inventory",
+    "vehicle service",
+    "booking",
+    "Croatia",
+    "accounting"
+  ]
 }
