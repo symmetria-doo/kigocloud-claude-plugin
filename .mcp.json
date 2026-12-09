@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "kigo-cloud": {
+      "type": "http",
+      "url": "https://app.kigo.cloud/mcp"
+    }
+  }
+}

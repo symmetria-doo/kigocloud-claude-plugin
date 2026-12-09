@@ -1,0 +1,11 @@
+{
+  "name": "kigo-cloud",
+  "version": "1.0.0",
+  "description": "Work with your Kigo.Cloud account (invoicing, retail, stock, vehicle service and online booking, Croatia): the Kigo.Cloud connector and a skill on how its tools fit together.",
+  "author": {
+    "name": "Symmetria d.o.o.",
+    "url": "https://www.kigocloud.com"
+  },
+  "homepage": "https://www.kigocloud.com",
+  "license": "MIT"
+}
