@@ -12,6 +12,9 @@ read sales of a period, and how to make an offer, a booking or a calendar event.
   or read and write, on the screen Pristup za AI asistenta. Every access is listed with the API keys of the account
   and can be revoked there.
 - `skills/kigo-cloud/SKILL.md`: the skill. It is text only; it runs nothing and fetches nothing by itself.
+- `commands/`: four commands, text only: `/sljedeci-koraci` (what waits today), `/podsjetnici-kupcima` (reminders
+  of overdue invoices by e-mail), `/eracuni-za-odobrenje` (received e-invoices to approve or reject) and
+  `/ponude-bez-odgovora` (sent offers without an answer). Each change or e-mail waits for your yes.
 
 ## What it sends and fetches
 

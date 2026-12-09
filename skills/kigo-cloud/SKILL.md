@@ -14,7 +14,8 @@ Croatian tax number (11 digits). Users often write in Croatian; the words they u
 - It reads almost everything the account has: items, customers and suppliers, invoices and offers with payments,
   sales, stock and warehouse documents, gift vouchers, advances, e-invoices, recurring invoices, bookings, the event
   calendar, vehicle service jobs, complaints, company data and working hours.
-- With a key that may write it makes offers, customers, items, bookings and calendar events, and approves,
+- With a key that may write it makes and changes offers, sends documents to e-mail, changes payment statuses, makes
+  customers, items, item groups, bookings and calendar events, and approves,
   rejects or marks paid received e-invoices.
 - It never issues invoices, cancellations or other fiscal documents and never sends or fiscalizes an e-invoice.
   Those are made in Kigo.Cloud itself, where the user fiscalizes them. An offer (ponuda) made here can be turned
@@ -24,6 +25,10 @@ Croatian tax number (11 digits). Users often write in Croatian; the words they u
 
 ## Finding things
 
+- **What waits today**: `get_next_steps` shows a window with received e-invoices to approve, overdue unpaid
+  invoices and sent offers without an answer, each with a count and the oldest documents. Start there when the user
+  asks what to do or where things stand; the commands of the plugin (`/podsjetnici-kupcima`, `/eracuni-za-odobrenje`,
+  `/ponude-bez-odgovora`) go through one step.
 - **An item**: `list_items` with `search` (text in code, name or barcode). With an exact code use
   `get_item_by_code`. The `id` of the answer is the `id_item` other tools take.
 - **Stock**: `stock_of_item` for one item in every warehouse; `stock_list` for a whole warehouse
@@ -54,6 +59,15 @@ Confirm with the user what will be made before calling a tool that writes, and s
 - **Offer**: `create_offer` with the customer (`client`), the lines (`items`, by item code with quantity; an
   unknown code makes a new item) and the PIN of the employee who makes it (`pin`), which only the user knows. The
   offer is not fiscalized.
+- **Change an offer**: `update_offer` with the offer `id` and `pin`. `items` replaces all lines, so read the offer
+  with `get_document` first and send the whole new list (kept lines with their new quantity, price or discount, and
+  the new ones). Buyer, note and dates change without `items`. Only offers of this year; an invoice is never changed.
+- **Send by e-mail**: `send_document_email` sends an invoice or offer with its PDF to the buyer (or to `email`).
+  It goes out at once; confirm the address with the user first.
+- **PDF**: `get_document` gives `pdf_url` and `app_url`, links the user opens in Kigo.Cloud while signed in.
+- **Payment status**: `set_document_pay_status` with an ID from `get_code_list` `pay_statuses` (paid, accepted
+  offer...). It records no payment and changes nothing else on an issued invoice.
+- **Item groups**: `create_category` and `update_category`.
 - **Customer or item**: `create_client`, `create_item`; `update_client` and `update_item` change only the fields
   sent. An item price is given with VAT.
 - **Booking** (Business, online booking on): `booking_config` (rules, locations, required fields) ->
