@@ -7,5 +7,6 @@
     "url": "https://www.kigocloud.com"
   },
   "homepage": "https://www.kigocloud.com",
-  "license": "MIT"
+  "license": "MIT",
+  "privacyPolicyUrl": "https://www.kigocloud.com/zastita-osobnih-podataka/"
 }
