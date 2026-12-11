@@ -1,6 +1,6 @@
 ---
 name: kigo-cloud
-description: How the tools of the Kigo.Cloud connector fit together, for questions about a Kigo.Cloud account (Croatian invoicing, retail, stock, vehicle service and online booking program) - items and stock, customers and suppliers, invoices, offers and payments, sales reports, e-invoices, bookings, the event calendar, service jobs and complaints. Use when the user asks about their Kigo.Cloud data or wants an offer, customer, item, booking or calendar event made in Kigo.Cloud.
+description: How the tools of the Kigo.Cloud connector fit together, for questions about a Kigo.Cloud account (Croatian invoicing, retail, stock, vehicle service and online booking program) - items and stock, customers and suppliers, invoices, offers and payments, sales reports, e-invoices, bookings, the event calendar, service jobs and complaints. Use when the user asks about their Kigo.Cloud data or wants an offer, invoice, customer, item, booking or calendar event made, or an invoice cancelled, in Kigo.Cloud.
 ---
 
 # Kigo.Cloud
@@ -17,9 +17,9 @@ Croatian tax number (11 digits). Users often write in Croatian; the words they u
 - With a key that may write it makes and changes offers, sends documents to e-mail, changes payment statuses, makes
   customers, items, item groups, bookings and calendar events, and approves,
   rejects or marks paid received e-invoices.
-- It never issues invoices, cancellations or other fiscal documents and never sends or fiscalizes an e-invoice.
-  Those are made in Kigo.Cloud itself, where the user fiscalizes them. An offer (ponuda) made here can be turned
-  into an invoice there.
+- With a key that may issue invoices it also issues an invoice and cancels it in full or in part. These are
+  fiscal documents: they are fiscalized at once and can not be changed afterwards.
+- It never sends or fiscalizes an e-invoice and never makes advances. Those are made in Kigo.Cloud itself.
 - Only the tools that the API key and the package allow are listed. Tools for vehicle service, complaints and
   online booking need the Business package and the module turned on.
 
@@ -65,6 +65,15 @@ Confirm with the user what will be made before calling a tool that writes, and s
 - **Send by e-mail**: `send_document_email` sends an invoice or offer with its PDF to the buyer (or to `email`).
   It goes out at once; confirm the address with the user first.
 - **PDF**: `get_document` gives `pdf_url` and `app_url`, links the user opens in Kigo.Cloud while signed in.
+- **Invoice**: `create_invoice` takes the same customer, lines and PIN as an offer, plus `payment` (T bank
+  transfer, G cash, K card with `id_payment_card`, O other). It is fiscalized at once and the stock goes down.
+  Before the call show the user the buyer, every line with quantity and price, the total and the payment, and
+  call only after a clear yes. Send `internal_number` (for example the order number) so a repeated call does not
+  issue a second invoice.
+- **Cancel an invoice**: `cancel_invoice` cancels the whole invoice (storno, a new fiscalized document with
+  negative amounts). `partial_cancel_invoice` returns only some items: read the invoice with `get_document`, send
+  each returned `id_item` with its quantity; an invoice paid as O needs `refund_payment`. Its answer lists what
+  can still be returned. Both need the PIN and a clear yes from the user first.
 - **Payment status**: `set_document_pay_status` with an ID from `get_code_list` `pay_statuses` (paid, accepted
   offer...). It records no payment and changes nothing else on an issued invoice.
 - **Item groups**: `create_category` and `update_category`.

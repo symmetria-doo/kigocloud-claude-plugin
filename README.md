@@ -22,8 +22,9 @@ Only the connector talks to a server: it calls the Kigo.Cloud server of the acco
 administrator allowed, and gets back the data of that account (items, customers, documents, reports, stock,
 bookings and the rest). The plugin runs no code on your computer.
 
-Invoices, cancellations and other fiscal documents are never made through the connector; they are issued in
-Kigo.Cloud itself.
+With a key that may issue invoices the connector also issues an invoice and cancels it in full or in part. These
+are fiscal documents that can not be changed afterwards, so the assistant asks for your yes first. E-invoices are
+not sent or fiscalized and advances are not made through the connector; that is done in Kigo.Cloud itself.
 
 ## Requirements
 
